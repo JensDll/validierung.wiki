@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "name": "validierung.wiki",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JensDll/validierung.git"
+  },
+  "dependencies": {
+    "prettier": "2.5.1"
+  }
+}
