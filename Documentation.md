@@ -21,6 +21,8 @@ const validation = createValidation({
 })
 
 app.use(validation)
+// Or with Vue 2
+Vue.use(validation)
 ```
 
 Start using `useValidation` in your components.
@@ -47,7 +49,7 @@ const {
 
 ## `useValidation` takes the following parameters
 
-- `formData` `{object}` The structure of your `formData`
+- `formData` `{object}` The structure of your form data
 
 `FormData` has a structure similar to any other object you would write for `v-model` data binding, the only difference being that together with every property, you can provide rules to display validation errors. Let's look at an example:
 
@@ -87,20 +89,19 @@ type Field<T> = {
 
 ## `useValidation` exposes the following state
 
-- `form` `{object}` A transformed `formData` object
+- `form` `{object}` A transformed reactive form data object
 - `submitting` `{Ref<boolean>}` `True` during validation after calling [`validateFields`](https://github.com/JensDll/validierung/wiki/Documentation#validatefieldsoptions) when there were rules returning a `Promise`
 - `validating` `{ComputedRef<boolean>}` `True` while the form has any pending rules
 - `errors` `{ComputedRef<string[]>}` All current validation error messages
 - `hasError` `{ComputedRef<boolean>}` `True` if the form has any error
 
-`Form` is a reactive object with identical structure as the `formData` input but with added metadata to every field. All objects with a `$value` property are converted to an object of the following type:
+`Form` is a reactive object with identical structure as the `formData` input but with added properties to every field. All objects with a `$value` property are converted to an object of the following type:
 
 ```ts
 type TransformedField<T> = {
   $uid: number
   $value: T
   $errors: string[]
-  $rawErrors: (string | null)[]
   $hasError: boolean
   $validating: boolean
   $touched: boolean
@@ -122,13 +123,12 @@ Listed as follows is a description of all the properties and their use case:
 
 - `$uid` `{number}` The unique id of the field. For dynamic forms, this can be used as the `key` attribute in `v-for`
 - `$value` `{any}` The current field's value. Intended to be used together with `v-model`
-- `$errors` `{string[]}` A list of validation error messages local to the field without `null` values
-- `$rawErrors` `{(string | null)[]}` The field's raw error messages one for each rule and `null` if there is no error. Allows you to check if there is a specific rule with an error instead of any
+- `$errors` `{string[]}` A list of validation error messages local to the field
 - `$hasError` `{boolean}` `True` while the field has any errors
 - `$validating` `{boolean}` `True` while the field has any pending rules
 - `$touched` `{boolean}` `True` if the field is touched. In most cases, this value should be set together with the `blur` event. Either through [`$validate`](https://github.com/JensDll/validierung/wiki/Documentation#validateoptions) or manually
 - `$dirty` `{boolean}` `True` if the `$value` of the field has changed at least once
-- `$validate` `{function}` Validate the field
+- `$validate` `{function}` Function to trigger validation
 
 ### `$validate([options])`
 
@@ -148,15 +148,15 @@ Listed as follows is a description of all the properties and their use case:
 Validate all fields.
 
 - `options` `{object}` Options to use for validation
-  - `names` `{string[]}` A list of field names to validate. Names are taken from the properties in the `formData`
+  - `names` `{string[]}` A list of field names to validate. Names are taken from the properties in the form data
     - Default\
       `undefined`\
       Meaning validate all
-  - `predicate` `{function}` A filter function to determine which values to keep in the resulting `formData`. Used like `Array.prototype.filter` but for objects
+  - `predicate` `{function}` A filter function to determine which values to keep in the resulting form data. Used like `Array.prototype.filter` but for objects
     - Default\
       `() => true`\
       Meaning keep all
-- Returns: `{Promise}` A `Promise` containing the resulting `formData`
+- Returns: `{Promise}` A `Promise` containing the resulting form data
 - Throws: `{ValidationError}` An `Error` when there were any failing rules
 
 #### `predicate([iteratorResult])`
@@ -165,27 +165,27 @@ Validate all fields.
   - `key` `{string}` The current key
   - `value` `{any}` The current value
   - `path` `{string[]}` The current path in the object
-- Returns: `{any}` Return anything or `true` if the value should be kept
+- Returns: `{boolean}` Return `false` or `true` if the value should be kept
 
 ### `resetFields([formData])`
 
 Reset all fields to their default value or pass an object to set specific values.
 
-- `formData` `{object}` `FormData` to set specific values. It has the same structure as the object passed to [`useValidation`](https://github.com/JensDll/validierung/wiki/Documentation#usevalidation-takes-the-following-parameters)
+- `formData` `{object}` Form data to set specific values. It has the same structure as the object passed to [`useValidation`](https://github.com/JensDll/validierung/wiki/Documentation#usevalidation-takes-the-following-parameters)
   - Default\
     `undefined`\
      Meaning use the default values
 
 #### Remarks
 
-It will not create any new fields not present in the `formData` initially.
+It will not create any new fields not present in the form data initially.
 
 ### `add(path, value)`
 
 Adds a new property to the `formData`.
 
-- `path` `{(string | number)[]}` A path where the new data is added
-- `value` `{any}` The data to add
+- `path` `{(string | number)[]}` A path where the new value is added
+- `value` `{any}` The value to add
 
 #### Remarks
 
@@ -328,7 +328,7 @@ Used to customize the validation behavior.
   - `force` `{boolean}` `True` if the validation was triggered with the `force` flag (see [`$validate`](https://github.com/JensDll/validierung/wiki/Documentation#validateoptions))
   - `submit` `{boolean}` `True` if the validation was triggered by [`validateFields`](https://github.com/JensDll/validierung/wiki/Documentation#validatefieldsoptions)
   - `value` `{any}` The `$value` of the field
-- Returns: `{any}` Return `true` if the validation should be triggered
+- Returns: `{boolean}` Return `true` if the validation should be triggered
 
 Combining these options gives flexibility on how rules are executed. Its common to have
 shared validation behavior across different inputs. General purpose `VBFs`
@@ -362,13 +362,13 @@ useValidation({
       // Only call this on submit and afterwards if there is an error
       ['submit', rules.min(1)('Error message')],
       // Or pass a VBF directly instead of using a string
-      [({ force }) => !force, rules.max(15)('Error message')]
+      [({ force }) => !force, rules.min(2)('Error message')]
     ]
   }
 })
 ```
 
-You can name the behaviors whatever you like. Below is a description of the examples above:
+You are free to name the behaviors whatever you like. Below is a description of the examples above:
 
 ### `Change`
 
@@ -412,15 +412,15 @@ useValidation({
 ```
 
 Debouncing a rule is useful for reducing the frequency in which
-it is executed. It makes sense for async rules that require
+it is executed. It makes sense for asynchronous rules that require
 access to some external resource like an API to reduce the number of
 server calls but still give frequent feedback.
 
-> ⚠️ Use debounce only for async rules.
+> ⚠️ Use debounce only for asynchronous rules.
 
 # TypeScript Support
 
-For type inference in `useValidation` make sure to define the structure of your `formData`
+For type inference in `useValidation` make sure to define the structure of your form data
 upfront and pass it as the generic parameter `FormData`.
 Fields have to be annotated by the `Field` type:
 
@@ -460,7 +460,7 @@ form.field.stuff // 42
 
 ## Validation Behavior
 
-To extend the default `VBFs` there is a special interface that needs to be declared. Somewhere in your project put the following in a `.ts` or `.d.ts` file:
+To extend the default validation behavior there is a special interface that needs to be declared. Somewhere in your project put the following in a `.ts` or `.d.ts` file:
 
 ```ts
 declare module 'validierung' {
