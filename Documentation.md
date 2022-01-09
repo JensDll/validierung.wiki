@@ -117,7 +117,7 @@ Given the data of the previous example, this would result in the structure below
 
 ```ts
 type Form = {
-  email: TransformedField<string>
+  name: TransformedField<string>
   password: TransformedField<string>
 }
 ```
