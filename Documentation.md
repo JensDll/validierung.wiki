@@ -14,7 +14,7 @@ import { createValidation } from 'validierung'
 const validation = createValidation({
   defaultValidationBehavior: 'lazy',
   validationBehavior: {
-    aggressive: ({ force }) => true,
+    change: ({ force }) => !force,
     lazy: ({ touched }) => touched,
     submit: ({ submit, hasError }) => submit || hasError
   }
