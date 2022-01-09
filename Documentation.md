@@ -58,7 +58,7 @@ const {
 
 ```ts
 const formData = {
-  email: '',
+  name: '',
   password: ''
 }
 ```
@@ -67,9 +67,9 @@ The above can be converted to the following:
 
 ```ts
 const formData = {
-  email: {
+  name: {
     $value: '',
-    $rules: [email => !email && 'Please enter your email address']
+    $rules: [name => !name && 'Please enter your name']
   },
   password: {
     $value: '',
@@ -162,9 +162,9 @@ Validate all fields.
 - Returns: `{Promise}` A `Promise` containing the resulting form data (again pending until the validation is done)
 - Throws: `{ValidationError}` An `Error` when there were any failing rules
 
-#### `predicate([value])`
+#### `predicate([predicateValue])`
 
-- `value` `{object}`
+- `predicateValue` `{object}`
   - `key` `{string}` The current key
   - `value` `{any}` The current value
   - `path` `{string[]}` The current path in the object
