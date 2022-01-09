@@ -14,16 +14,19 @@ import { createValidation } from 'validierung'
 const validation = createValidation({
   defaultValidationBehavior: 'lazy',
   validationBehavior: {
-    change: ({ force }) => !force,
+    aggressive: ({ force }) => true,
     lazy: ({ touched }) => touched,
     submit: ({ submit, hasError }) => submit || hasError
   }
 })
 
+// With Vue 3
 app.use(validation)
-// Or with Vue 2
+// or 2
 Vue.use(validation)
 ```
+
+> ℹ️ When using Vue 2 you will also need to install the [@vue/composition-api](https://github.com/vuejs/composition-api) plugin.
 
 Start using `useValidation` in your components.
 
