@@ -54,7 +54,7 @@ const {
 
 - `formData` `{object}` The structure of your form data
 
-`FormData` has a structure similar to any other object you would write for `v-model` data binding, the only difference being that together with every property, you can provide rules to display validation errors. Let's look at an example:
+`FormData` has a structure similar to any other object you would write for `v-model` data binding. Only that together with every property, you can provide rules to display validation errors. Let's look at an example:
 
 ```ts
 const formData = {
@@ -159,12 +159,12 @@ Validate all fields.
     - Default\
       `() => true`\
       Meaning keep all
-- Returns: `{Promise}` A `Promise` containing the resulting form data
+- Returns: `{Promise}` A `Promise` containing the resulting form data (again pending until the validation is done)
 - Throws: `{ValidationError}` An `Error` when there were any failing rules
 
-#### `predicate([iteratorResult])`
+#### `predicate([value])`
 
-- `iteratorResult` `{object}`
+- `value` `{object}`
   - `key` `{string}` The current key
   - `value` `{any}` The current value
   - `path` `{string[]}` The current path in the object
@@ -185,18 +185,18 @@ It will not create any new fields not present in the form data initially.
 
 ### `add(path, value)`
 
-Adds a new property to the `formData`.
+Adds a new property to the form data.
 
 - `path` `{(string | number)[]}` A path where the new value is added
 - `value` `{any}` The value to add
 
 #### Remarks
 
-Objects with a `$value` property are transformed, as [seen above](https://github.com/JensDll/validierung/wiki/Documentation#usevalidation-exposes-the-following-state).
+Objects with a `$value` property are transformed, [as seen above](https://github.com/JensDll/validierung/wiki/Documentation#usevalidation-exposes-the-following-state).
 
 ### `remove(path)`
 
-Removes a property from the `formData`.
+Removes a property from the form data.
 
 - `path` `{(string | number)[]}` The path of the property to remove
 
