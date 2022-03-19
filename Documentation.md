@@ -468,10 +468,10 @@ To extend the default validation behavior there is a special interface that need
 ```ts
 declare module 'validierung' {
   interface ValidationBehaviorFunctions {
-    change: any
-    lazy: any
-    lazier: any
-    submit: any
+    change: never
+    lazy: never
+    lazier: never
+    submit: never
   }
 }
 ```
