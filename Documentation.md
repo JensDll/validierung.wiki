@@ -371,7 +371,7 @@ useValidation({
 })
 ```
 
-You are free to name the behaviors whatever you like. Below is a description of the examples above:
+You are free to name the behaviors however you like. Below is a description of the examples above:
 
 ### `Change`
 
@@ -404,7 +404,7 @@ useValidation({
     $rules: [
       [
         'change', // Will be validated frequently
-        name => {
+        async name => {
           // Query some API to see if the name is available
         },
         300 // A debounce duration of 300 ms
