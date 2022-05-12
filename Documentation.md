@@ -3,7 +3,12 @@
 Install `validierung` with your favorite package manager:
 
 ```bash
+# Npm
 npm install validierung
+# Pnpm
+pnpm add validierung
+# Yarn
+yarn add validierung
 ```
 
 Configure the validation through `createValidation` and pass it to the app:
