@@ -368,9 +368,9 @@ useValidation({
       // This will use the default validation behavior
       rules.required('Error message'),
       // Only call this on submit and afterwards if there is an error
-      ['submit', rules.min(1)('Error message')],
+      ['submit', rules.required('Error message')],
       // Or pass a VBF directly instead of using a string
-      [({ force }) => !force, rules.min(2)('Error message')]
+      [info => !info.force, rules.required('Error message')]
     ]
   }
 })
