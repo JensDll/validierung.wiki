@@ -114,7 +114,7 @@ type TransformedField<T> = {
   $validating: boolean
   $touched: boolean
   $dirty: boolean
-  $validate(options?: ValidateOptions): void
+  $validate(options?: ValidateOptions): Promise<void>
 }
 ```
 
