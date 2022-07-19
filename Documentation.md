@@ -338,7 +338,7 @@ Used to customize the validation behavior.
   - `value` `{any}` The `$value` of the field
 - Returns: `{boolean}` Return `true` if the validation should be triggered
 
-Combining these options gives flexibility on how rules are executed. Its common to have
+Combining these options gives flexibility on how rules are executed. It's common to have
 shared validation behavior across different inputs. General purpose `VBFs`
 can be registered globally in `createValidation`:
 
