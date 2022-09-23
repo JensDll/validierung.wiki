@@ -27,11 +27,9 @@ const validation = createValidation({
 
 // With Vue 3
 app.use(validation)
-// or 2
+// or 2.7
 Vue.use(validation)
 ```
-
-> ℹ️ When using Vue 2 you will also need to install the [@vue/composition-api](https://github.com/vuejs/composition-api) plugin.
 
 Start using `useValidation` in your components.
 
