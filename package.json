@@ -7,6 +7,6 @@
     "url": "https://github.com/JensDll/validierung.git"
   },
   "dependencies": {
-    "prettier": "2.5.1"
+    "prettier": "2.8.4"
   }
 }

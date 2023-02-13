@@ -1,13 +1,18 @@
-# Getting Started
+# Documentation
+
+## Getting Started
 
 Install `validierung` with your favorite package manager:
 
 ```bash
-# Npm
 npm install validierung
-# Pnpm
+```
+
+```bash
 pnpm add validierung
-# Yarn
+```
+
+```bash
 yarn add validierung
 ```
 
@@ -33,7 +38,7 @@ Vue.use(validation)
 
 Start using `useValidation` in your components.
 
-# API Reference
+## Reference
 
 At its core, this package exports one function `useValidation`, plus some type definitions for when using TypeScript.
 
@@ -53,11 +58,13 @@ const {
 } = useValidation({})
 ```
 
-## `useValidation` takes the following parameters
+### `useValidation` takes the following parameters
 
 - `formData` `{object}` The structure of your form data
 
-`FormData` has a structure similar to any other object you would write for `v-model` data binding. Only that together with every property, you can provide rules to display validation errors. Let's look at an example:
+`FormData` has a structure similar to any other object you would write for `v-model` data binding.
+Only that together with every property, you can provide rules to display validation errors.
+Let's look at an example:
 
 ```ts
 const formData = {
@@ -84,7 +91,8 @@ const formData = {
 }
 ```
 
-`FormData` can contain arrays and can be deeply nested. At the leaf level, the object should contain fields whose simplified type definition looks like the following:
+`FormData` can contain arrays and can be deeply nested. At the leaf level,
+the object should contain fields whose simplified type definition looks like the following:
 
 ```ts
 type Field<T> = {
@@ -93,15 +101,17 @@ type Field<T> = {
 }
 ```
 
-## `useValidation` exposes the following state
+### `useValidation` exposes the following state
 
 - `form` `{object}` A transformed reactive form data object
-- `submitting` `{Ref<boolean>}` `True` during validation after calling [`validateFields`](https://github.com/JensDll/validierung/wiki/Documentation#validatefieldsoptions) when there were rules returning a `Promise`
+- `submitting` `{Ref<boolean>}` `True` during validation after calling [`validateFields`](https://github.com/JensDll/validierung/wiki/Documentation#validatefieldsoptions)
+  when there were rules returning a `Promise`
 - `validating` `{ComputedRef<boolean>}` `True` while the form has any pending rules
 - `errors` `{ComputedRef<string[]>}` All current validation error messages
 - `hasError` `{ComputedRef<boolean>}` `True` if the form has any error
 
-`Form` is a reactive object with identical structure as the `formData` input but with added properties to every field. All objects with a `$value` property are converted to an object of the following type:
+`Form` is a reactive object with identical structure as the `formData` input but with added properties to every field.
+All objects with a `$value` property are converted to an object of the following type:
 
 ```ts
 type TransformedField<T> = {
@@ -132,11 +142,13 @@ Listed as follows is a description of all the properties and their use case:
 - `$errors` `{string[]}` A list of validation error messages local to the field
 - `$hasError` `{boolean}` `True` while the field has any errors
 - `$validating` `{boolean}` `True` while the field has any pending rules
-- `$touched` `{boolean}` `True` if the field is touched. In most cases, this value should be set together with the `blur` event. Either through [`$validate`](https://github.com/JensDll/validierung/wiki/Documentation#validateoptions) or manually
+- `$touched` `{boolean}` `True` if the field is touched. In most cases,
+  this value should be set together with the `blur` event.
+  Either through [`$validate`](https://github.com/JensDll/validierung/wiki/Documentation#validateoptions) or manually
 - `$dirty` `{boolean}` `True` if the `$value` of the field has changed at least once
 - `$validate` `{function}` Function to trigger validation
 
-### `$validate([options])`
+#### `$validate([options])`
 
 - `options` `{object}` Options to use for validation
   - `setTouched` `{boolean}` Set the field touched when called
@@ -145,11 +157,12 @@ Listed as follows is a description of all the properties and their use case:
   - `force` `{boolean}` Validate with the `force` flag set (see [validation behavior](https://github.com/JensDll/validierung/wiki/Documentation#validation-behavior))
     - Default\
       `true`
-- Returns: `{Promise<void>}` A `Promise` that is pending until every asynchronous rule is done validating (or resolve directly for synchronous rules)
+- Returns: `{Promise<void>}` A `Promise` that is pending until every asynchronous rule is done validating
+  (or resolve directly for synchronous rules)
 
-## `useValidation` exposes the following methods
+### `useValidation` exposes the following methods
 
-### `validateFields([options])`
+#### `validateFields([options])`
 
 Validate all fields.
 
@@ -158,14 +171,15 @@ Validate all fields.
     - Default\
       `undefined`\
       Meaning validate all
-  - `predicate` `{function}` A filter function to determine which values to keep in the resulting form data. Used like `Array.prototype.filter` but for objects
+  - `predicate` `{function}` A filter function to determine which values to keep in the resulting form data.
+    Used like `Array.prototype.filter` but for objects
     - Default\
       `() => true`\
       Meaning keep all
 - Returns: `{Promise}` A `Promise` containing the resulting form data (again pending until the validation is done)
 - Throws: `{ValidationError}` An `Error` when there were any failing rules
 
-#### `predicate([predicateValue])`
+##### `predicate([predicateValue])`
 
 - `predicateValue` `{object}`
   - `key` `{string}` The current key
@@ -173,7 +187,7 @@ Validate all fields.
   - `path` `{string[]}` The current path in the object
 - Returns: `{boolean}` Return `false` or `true` if the value should be kept
 
-### `resetFields([formData])`
+#### `resetFields([formData])`
 
 Reset all fields to their default value or pass an object to set specific values.
 
@@ -182,30 +196,28 @@ Reset all fields to their default value or pass an object to set specific values
     `undefined`\
      Meaning use the default values
 
-#### Remarks
+> ⚠️ It will not create any new fields not present in the form data initially.
 
-It will not create any new fields not present in the form data initially.
-
-### `add(path, value)`
+#### `add(path, value)`
 
 Adds a new property to the form data.
 
 - `path` `{(string | number)[]}` A path where the new value is added
 - `value` `{any}` The value to add
 
-#### Remarks
+> ℹ️ Objects with a `$value` property are transformed, as [seen above](https://github.com/JensDll/validierung/wiki/Documentation#usevalidation-exposes-the-following-state).
 
-Objects with a `$value` property are transformed, [as seen above](https://github.com/JensDll/validierung/wiki/Documentation#usevalidation-exposes-the-following-state).
-
-### `remove(path)`
+#### `remove(path)`
 
 Removes a property from the form data.
 
 - `path` `{(string | number)[]}` The path of the property to remove
 
-# Writing Rules
+## Writing Rules
 
-Rules are functions that should return a string when the validation fails. They can be written purely as a function or together with a `key` property in an object. They can also return a `Promise` when you have a rule that requires asynchronous code. Here is an example:
+Rules are functions that should return a string when the validation fails.
+They can be written purely as a function or together with a `key` property in an object.
+They can also return a `Promise` when you have a rule that requires asynchronous code. Here is an example:
 
 ```ts
 useValidation({
@@ -289,7 +301,7 @@ useValidation({
 })
 ```
 
-# Validation Behavior
+## Validation Behavior
 
 Rules can be extended with validation behavior to customize how the validation should operate.
 This is done through `ValidationBehaviorFunctions` (`VBF`). By default, `useValidation` will try
@@ -297,7 +309,7 @@ to execute every field's rule whenever the `$value` property changes. That is wh
 The following diagram summarizes the validation steps:
 
 [//]: # "
-https://asciiflow.com/#/share/eJzdVM1KAzEQfpUheOxFQdFeBLEFL3pQBGEv4%2B50E8wmJTvpD6VvIX0an8YnMVmLUrdbW7S4OMwhIZkv33z5mJkwWJDoGq91R2ickhNdMUvEJBHds5PDTiKmYXV0ehxWTBMOm0TAarw%2Bv7Qqk8TUGcKdJBgjp5IcDKyDgxFqTyCxhIyYUqYMEFKJJidoRAmFHIBiscqQCQpiabOAXEKKWgeQlYK1KK3KOsOG2Onu4vPun3f460pFI1yZkX2iygxDVC78%2B%2F1FH%2BwAaERuCs5r6myrZsQbYlkqk0NpCwJlgkMLZGUN4KP1DNKOq7eWvosH0XLsVJ5TfP0L3v%2FIvXuzWa5NZz%2FMRugaLXjo3W6iAJcqq2wRveeIvTPBEp7ONxZd39T1aqkGSxl2jLUwi91hKqPsq%2FVG6lvmOzXoTSj1vDKI4uz5VrbKPRaMZRnHzgdgO3sVczF%2FAzHwfjA%3D)
+<https://asciiflow.com/#/share/eJzdVM1KAzEQfpUheOxFQdFeBLEFL3pQBGEv4%2B50E8wmJTvpD6VvIX0an8YnMVmLUrdbW7S4OMwhIZkv33z5mJkwWJDoGq91R2ickhNdMUvEJBHds5PDTiKmYXV0ehxWTBMOm0TAarw%2Bv7Qqk8TUGcKdJBgjp5IcDKyDgxFqTyCxhIyYUqYMEFKJJidoRAmFHIBiscqQCQpiabOAXEKKWgeQlYK1KK3KOsOG2Onu4vPun3f460pFI1yZkX2iygxDVC78%2B%2F1FH%2BwAaERuCs5r6myrZsQbYlkqk0NpCwJlgkMLZGUN4KP1DNKOq7eWvosH0XLsVJ5TfP0L3v%2FIvXuzWa5NZz%2FMRugaLXjo3W6iAJcqq2wRveeIvTPBEp7ONxZd39T1aqkGSxl2jLUwi91hKqPsq%2FVG6lvmOzXoTSj1vDKI4uz5VrbKPRaMZRnHzgdgO3sVczF%2FAzHwfjA%3D>)
 "
 
 ```text
@@ -376,24 +388,24 @@ useValidation({
 
 You are free to name the behaviors however you like. Below is a description of the examples above:
 
-### `Change`
+#### `Change`
 
 The validation will trigger on change of `$value` and after calling `validateFields`.
 
-### `Lazy`
+#### `Lazy`
 
 Do not validate until the field is touched and afterwards be aggressive.
 
-### `Lazier`
+#### `Lazier`
 
 Like `lazy`, but the validation is only aggressive until the error is resolved.
 Afterwards, the behavior goes back to being `lazy`.
 
-### `Submit`
+#### `Submit`
 
 The validation is first triggered after calling `validateFields` and then only if there is an error.
 
-## Debounce the execution of a rule
+### Debounce the execution of a rule
 
 Rules can be extended further by adding a debounce duration.
 It will delay invoking `rule` until after `duration` milliseconds have elapsed.
@@ -424,7 +436,7 @@ server calls but still give frequent feedback.
 
 > ⚠️ Use debounce only for asynchronous rules.
 
-# TypeScript Support
+## TypeScript Support
 
 For type inference in `useValidation` make sure to define the structure of your form data
 upfront and pass it as the generic parameter `FormData`.
@@ -464,9 +476,10 @@ form.field.extra // 'foo'
 form.field.stuff // 42
 ```
 
-## Validation Behavior
+### Validation Behavior
 
-To extend the default validation behavior there is a special interface that needs to be declared. Somewhere in your project put the following in a `.ts` or `.d.ts` file:
+To extend the default validation behavior there is a special interface that needs to be declared.
+Somewhere in your project put the following in a `.ts` or `.d.ts` file:
 
 ```ts
 declare module 'validierung' {
@@ -494,7 +507,7 @@ createValidation({
 })
 ```
 
-## Caveats
+### Caveats
 
 The parameter type for inline `VBFs` can not be inferred:
 
