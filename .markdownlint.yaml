@@ -4,3 +4,5 @@ MD013:
   line_length: 120
 # https://github.com/DavidAnson/markdownlint/blob/main/doc/md024.md
 MD024: false
+# https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md
+MD025: false

@@ -1,6 +1,4 @@
-# Documentation
-
-## Getting Started
+# Getting Started
 
 Install `validierung` with your favorite package manager:
 
@@ -38,7 +36,7 @@ Vue.use(validation)
 
 Start using `useValidation` in your components.
 
-## Reference
+# API Reference
 
 At its core, this package exports one function `useValidation`, plus some type definitions for when using TypeScript.
 
@@ -58,7 +56,7 @@ const {
 } = useValidation({})
 ```
 
-### `useValidation` takes the following parameters
+## `useValidation` takes the following parameters
 
 - `formData` `{object}` The structure of your form data
 
@@ -101,7 +99,7 @@ type Field<T> = {
 }
 ```
 
-### `useValidation` exposes the following state
+## `useValidation` exposes the following state
 
 - `form` `{object}` A transformed reactive form data object
 - `submitting` `{Ref<boolean>}` `True` during validation after calling [`validateFields`](https://github.com/JensDll/validierung/wiki/Documentation#validatefieldsoptions)
@@ -148,7 +146,7 @@ Listed as follows is a description of all the properties and their use case:
 - `$dirty` `{boolean}` `True` if the `$value` of the field has changed at least once
 - `$validate` `{function}` Function to trigger validation
 
-#### `$validate([options])`
+### `$validate([options])`
 
 - `options` `{object}` Options to use for validation
   - `setTouched` `{boolean}` Set the field touched when called
@@ -160,9 +158,9 @@ Listed as follows is a description of all the properties and their use case:
 - Returns: `{Promise<void>}` A `Promise` that is pending until every asynchronous rule is done validating
   (or resolve directly for synchronous rules)
 
-### `useValidation` exposes the following methods
+## `useValidation` exposes the following methods
 
-#### `validateFields([options])`
+### `validateFields([options])`
 
 Validate all fields.
 
@@ -179,7 +177,7 @@ Validate all fields.
 - Returns: `{Promise}` A `Promise` containing the resulting form data (again pending until the validation is done)
 - Throws: `{ValidationError}` An `Error` when there were any failing rules
 
-##### `predicate([predicateValue])`
+#### `predicate([predicateValue])`
 
 - `predicateValue` `{object}`
   - `key` `{string}` The current key
@@ -187,7 +185,7 @@ Validate all fields.
   - `path` `{string[]}` The current path in the object
 - Returns: `{boolean}` Return `false` or `true` if the value should be kept
 
-#### `resetFields([formData])`
+### `resetFields([formData])`
 
 Reset all fields to their default value or pass an object to set specific values.
 
@@ -198,7 +196,7 @@ Reset all fields to their default value or pass an object to set specific values
 
 > ⚠️ It will not create any new fields not present in the form data initially.
 
-#### `add(path, value)`
+### `add(path, value)`
 
 Adds a new property to the form data.
 
@@ -207,13 +205,13 @@ Adds a new property to the form data.
 
 > ℹ️ Objects with a `$value` property are transformed, as [seen above](https://github.com/JensDll/validierung/wiki/Documentation#usevalidation-exposes-the-following-state).
 
-#### `remove(path)`
+### `remove(path)`
 
 Removes a property from the form data.
 
 - `path` `{(string | number)[]}` The path of the property to remove
 
-## Writing Rules
+# Writing Rules
 
 Rules are functions that should return a string when the validation fails.
 They can be written purely as a function or together with a `key` property in an object.
@@ -301,7 +299,7 @@ useValidation({
 })
 ```
 
-## Validation Behavior
+# Validation Behavior
 
 Rules can be extended with validation behavior to customize how the validation should operate.
 This is done through `ValidationBehaviorFunctions` (`VBF`). By default, `useValidation` will try
@@ -335,7 +333,7 @@ The following diagram summarizes the validation steps:
 └─────────────────────────┘                             └────────────┘
 ```
 
-### `VBF(validationBehaviorInfo)`
+## `VBF(validationBehaviorInfo)`
 
 Used to customize the validation behavior.
 
@@ -388,24 +386,24 @@ useValidation({
 
 You are free to name the behaviors however you like. Below is a description of the examples above:
 
-#### `Change`
+### `Change`
 
 The validation will trigger on change of `$value` and after calling `validateFields`.
 
-#### `Lazy`
+### `Lazy`
 
 Do not validate until the field is touched and afterwards be aggressive.
 
-#### `Lazier`
+### `Lazier`
 
 Like `lazy`, but the validation is only aggressive until the error is resolved.
 Afterwards, the behavior goes back to being `lazy`.
 
-#### `Submit`
+### `Submit`
 
 The validation is first triggered after calling `validateFields` and then only if there is an error.
 
-### Debounce the execution of a rule
+## Debounce the execution of a rule
 
 Rules can be extended further by adding a debounce duration.
 It will delay invoking `rule` until after `duration` milliseconds have elapsed.
@@ -436,7 +434,7 @@ server calls but still give frequent feedback.
 
 > ⚠️ Use debounce only for asynchronous rules.
 
-## TypeScript Support
+# TypeScript Support
 
 For type inference in `useValidation` make sure to define the structure of your form data
 upfront and pass it as the generic parameter `FormData`.
@@ -476,7 +474,7 @@ form.field.extra // 'foo'
 form.field.stuff // 42
 ```
 
-### Validation Behavior
+## Validation Behavior
 
 To extend the default validation behavior there is a special interface that needs to be declared.
 Somewhere in your project put the following in a `.ts` or `.d.ts` file:
@@ -507,7 +505,7 @@ createValidation({
 })
 ```
 
-### Caveats
+## Caveats
 
 The parameter type for inline `VBFs` can not be inferred:
 
