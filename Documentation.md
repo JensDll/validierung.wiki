@@ -133,7 +133,7 @@ type Form = {
 }
 ```
 
-Listed as follows is a description of all the properties and their use case:
+Listed as follows are a description of all the properties and their use case:
 
 - `$uid` `{number}` The unique id of the field. For dynamic forms, this can be used as the `key` attribute in `v-for`
 - `$value` `{any}` The current field's value. Intended to be used together with `v-model`
@@ -224,7 +224,7 @@ useValidation({
     $rules: [
       /**
        *  This is a simple rule.
-       *  If name does not exist, return the error message.
+       *  If the name doesn't exist, return the error message.
        */
       name => !name && 'Please enter your name'
     ]
@@ -236,7 +236,7 @@ useValidation({
        *  This is a keyed rule.
        *  Keyed rules will be executed together. It will receive both
        *  password as well as confirmPassword as arguments
-       *  because they share the same key 'pw'.
+       *  because they share the same key, 'pw'.
        *  If both do not match, return the error message.
        */
       {
@@ -348,7 +348,7 @@ Used to customize the validation behavior.
 
 Combining these options gives flexibility on how rules are executed. It's common to have
 shared validation behavior across different inputs. General purpose `VBFs`
-are to be registered globally in `createValidation`:
+are to be registered in `createValidation`:
 
 ```ts
 const validation = createValidation({
@@ -365,7 +365,7 @@ const validation = createValidation({
 app.use(validation)
 ```
 
-Every `VBF` is assigned a `string`, and a default validation behavior is given. In `useValidation` they can be passed
+Every `VBF` is assigned a `string`, and a default validation behavior is given. In `useValidation`, they can be passed
 alongside the rule:
 
 ```ts
@@ -375,7 +375,7 @@ useValidation({
     $rules: [
       // Below will use the default validation behavior
       rules.required('Error message'),
-      // Only call the rule on submit and afterwards if there is an error
+      // Only call the rule on submit, and afterwards if there is an error
       ['submit', rules.required('Error message')],
       // Or pass a VBF directly instead of using a string
       [info => !info.force, rules.required('Error message')]
@@ -392,12 +392,12 @@ The validation will trigger on change of `$value` and after calling `validateFie
 
 ### `Lazy`
 
-Do not validate until the field is touched and afterwards be aggressive.
+Do not validate until the field is touched, and afterwards, be aggressive.
 
 ### `Lazier`
 
 Like `lazy`, but the validation is only aggressive until the error is resolved.
-Afterwards, the behavior goes back to being `lazy`.
+Afterward, the behavior goes back to being `lazy`.
 
 ### `Submit`
 
@@ -427,16 +427,16 @@ useValidation({
 })
 ```
 
-Debouncing a rule is useful for reducing the frequency in which
+Debouncing a rule is useful for reducing the frequency with which
 it is executed. It makes sense for asynchronous rules that require
-access to some external resource like an API to reduce the number of
+access to some external resource, like an API, to reduce the number of
 server calls but still give frequent feedback.
 
 > ⚠️ Use debounce only for asynchronous rules.
 
 # TypeScript Support
 
-For type inference in `useValidation` make sure to define the structure of your form data
+For type inference in `useValidation,` make sure to define the structure of your form data
 upfront and pass it as the generic parameter `FormData`.
 Fields have to be annotated by the `Field` type:
 
@@ -478,8 +478,8 @@ form.field.stuff // 42
 
 ## Validation Behavior
 
-To extend the default validation behavior there is a special interface that needs to be declared.
-Somewhere in your project put the following in a `.ts` or `.d.ts` file:
+To extend the default validation behavior, there is a special interface that needs to be declared.
+Somewhere in your project, put the following in a `.ts` or `.d.ts` file:
 
 ```ts
 declare module 'validierung' {
