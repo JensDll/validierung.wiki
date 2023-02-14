@@ -38,7 +38,7 @@
 
 # API Reference
 
-At its core, this package exports one function `useValidation`, plus some type definitions for when using TypeScript.
+At its core, this package exports one function, `useValidation`, plus some type definitions for using TypeScript.
 
 ```ts
 import { useValidation } from 'validierung'
@@ -61,7 +61,7 @@ const {
 - `formData` `{object}` The structure of your form data
 
 `FormData` has a structure similar to any other object you would write for `v-model` data binding.
-Only that together with every property, you can provide rules to display validation errors.
+Only that, together with every property, you can provide rules to display validation errors.
 Let's look at an example:
 
 ```ts
@@ -108,7 +108,7 @@ type Field<T> = {
 - `errors` `{ComputedRef<string[]>}` All current validation error messages
 - `hasError` `{ComputedRef<boolean>}` `True` if the form has any error
 
-`Form` is a reactive object with identical structure as the `formData` input but with added properties to every field.
+`Form` is a reactive object with an identical structure as the `formData` input but with added properties to every field.
 All objects with a `$value` property are converted to an object of the following type:
 
 ```ts
