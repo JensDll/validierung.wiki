@@ -34,7 +34,7 @@
    Vue.use(validation)
    ```
 
-3. Start working with `useValidation` in any component.
+3. Import `useValidation` throughout the app's components.
 
 # API Reference
 
