@@ -1,40 +1,40 @@
 # Getting Started
 
-Install `validierung` with your favorite package manager:
+1. Install `validierung` with your favorite package manager:
 
-```bash
-npm install validierung
-```
+   ```bash
+   npm install validierung
+   ```
 
-```bash
-pnpm add validierung
-```
+   ```bash
+   pnpm add validierung
+   ```
 
-```bash
-yarn add validierung
-```
+   ```bash
+   yarn add validierung
+   ```
 
-Configure the validation through `createValidation` and pass it to the app:
+2. Configure the validation through `createValidation` and pass it to the app:
 
-```ts
-import { createValidation } from 'validierung'
+   ```ts
+   import { createValidation } from 'validierung'
 
-const validation = createValidation({
-  defaultValidationBehavior: 'lazy',
-  validationBehavior: {
-    change: ({ force }) => !force,
-    lazy: ({ touched }) => touched,
-    submit: ({ submit, hasError }) => submit || hasError
-  }
-})
+   const validation = createValidation({
+     defaultValidationBehavior: 'lazy',
+     validationBehavior: {
+       change: ({ force }) => !force,
+       lazy: ({ touched }) => touched,
+       submit: ({ submit, hasError }) => submit || hasError
+     }
+   })
 
-// With Vue 3
-app.use(validation)
-// or 2.7
-Vue.use(validation)
-```
+   // With Vue 3
+   app.use(validation)
+   // or 2.7
+   Vue.use(validation)
+   ```
 
-Start using `useValidation` in your components.
+3. Start working with `useValidation` in any component.
 
 # API Reference
 
@@ -162,7 +162,7 @@ Listed as follows is a description of all the properties and their use case:
 
 ### `validateFields([options])`
 
-Validate all fields.
+Trigger validation across the form.
 
 - `options` `{object}` Options to use for validation
   - `names` `{string[]}` A list of field names to validate. Names are taken from the properties in the form data
@@ -174,7 +174,7 @@ Validate all fields.
     - Default\
       `() => true`\
       Meaning keep all
-- Returns: `{Promise}` A `Promise` containing the resulting form data (again pending until the validation is done)
+- Returns: `{Promise}` A `Promise` containing the resulting form data, pending until asynchronous validation is done
 - Throws: `{ValidationError}` An `Error` when there were any failing rules
 
 #### `predicate([predicateValue])`
@@ -209,7 +209,7 @@ Adds a new property to the form data.
 
 Removes a property from the form data.
 
-- `path` `{(string | number)[]}` The path of the property to remove
+- `path` `{(string | number)[]}` The path to the property begin removed
 
 # Writing Rules
 
@@ -303,7 +303,7 @@ useValidation({
 
 Rules can be extended with validation behavior to customize how the validation should operate.
 This is done through `ValidationBehaviorFunctions` (`VBF`). By default, `useValidation` will try
-to execute every field's rule whenever the `$value` property changes. That is where `VBFs` come into play.
+to execute every field's rule whenever the `$value` property changes. `VBFs` can change this behavior.
 The following diagram summarizes the validation steps:
 
 [//]: # "
@@ -348,7 +348,7 @@ Used to customize the validation behavior.
 
 Combining these options gives flexibility on how rules are executed. It's common to have
 shared validation behavior across different inputs. General purpose `VBFs`
-can be registered globally in `createValidation`:
+are to be registered globally in `createValidation`:
 
 ```ts
 const validation = createValidation({
@@ -373,9 +373,9 @@ useValidation({
   field: {
     $value: '',
     $rules: [
-      // This will use the default validation behavior
+      // Below will use the default validation behavior
       rules.required('Error message'),
-      // Only call this on submit and afterwards if there is an error
+      // Only call the rule on submit and afterwards if there is an error
       ['submit', rules.required('Error message')],
       // Or pass a VBF directly instead of using a string
       [info => !info.force, rules.required('Error message')]
@@ -441,6 +441,8 @@ upfront and pass it as the generic parameter `FormData`.
 Fields have to be annotated by the `Field` type:
 
 ```ts
+import { useValidation, type Field } from 'validierung'
+
 type FormData = {
   field: Field<string>
 }
@@ -507,7 +509,7 @@ createValidation({
 
 ## Caveats
 
-The parameter type for inline `VBFs` can not be inferred:
+The parameter type of inline `VBFs` can not be inferred:
 
 ```ts
 type FormData = {
